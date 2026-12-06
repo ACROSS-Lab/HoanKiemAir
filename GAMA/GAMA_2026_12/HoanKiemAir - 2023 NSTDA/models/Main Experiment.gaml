@@ -124,8 +124,6 @@ global {
 		graph<geometry, geometry> g <- as_edge_graph(open_roads);
 		loop pt over: g.vertices {
 			create intersection{
-				//self.location <- pt.location;
-				//self.shape <- circle(1);
 				shape <- pt;
 			}
 		}
@@ -134,11 +132,9 @@ global {
 			closest_intersection <- intersection closest_to self;
 		}
 		ask road {
-			vehicle_ordering <- nil;
+//			vehicle_ordering <- nil; // no idea why this fixes the problem
 		}
 		//build the graph from the roads and intersections
-		write open_roads;
-		write list(intersection);
 		road_network <- as_driving_graph(list<geometry>(open_roads), list<geometry>(intersection));// with_shortest_path_algorithm #FloydWarshall;
 		//geometry road_geometry <- union(open_roads accumulate (each.shape));
 		ask agents of_generic_species vehicle {
@@ -152,7 +148,7 @@ global {
 experiment Run_me title: "Run me" autorun: true  {
 	float maximum_cycle_duration <- 0.15;
 	output {
-		display Computer virtual: false type: 3d toolbar: true background: #black axes: false {
+		display Computer virtual: false renderer: 3d toolbar: true background: #black axes: false {
 			species road {
 				draw self.shape + 4 color: closed ? color_closed : color_road;
 			}
